@@ -1,0 +1,64 @@
+EMI CORAL — COMO DEIXAR O LINK PÚBLICO (GRÁTIS)
+================================================
+
+Tudo usa o plano gratuito do Firebase (Spark). Ele NÃO pede cartão.
+Se algum limite do dia acabar, o app só para até o dia seguinte — nunca gera cobrança.
+Limites gratuitos: 1 GB de áudios, 50 mil leituras por dia e 10 GB de download por mês.
+Cada áudio só é baixado uma vez por aparelho; depois fica guardado no celular de quem ouviu.
+
+
+1) CRIAR O PROJETO
+   - Entre em https://console.firebase.google.com
+   - "Criar projeto" → nome: emi-coral → pode desativar o Google Analytics.
+   - NÃO faça upgrade para o plano Blaze. Fique no Spark (gratuito).
+
+2) PEGAR A CONFIGURAÇÃO
+   - Na página do projeto, toque no ícone </> (adicionar app da Web).
+   - Apelido: EMI Coral. NÃO marque o Firebase Hosting nessa tela.
+   - Copie os valores de apiKey, authDomain, projectId e appId.
+   - Abra o arquivo firebase-config.js desta pasta e cole cada valor no lugar de "COLE_AQUI".
+   - No mesmo arquivo, troque "seu-email@exemplo.com" pelo seu e-mail.
+
+3) ATIVAR O LOGIN (só você vai usar)
+   - Menu Criação (Build) → Authentication → Vamos começar.
+   - Aba "Método de login" → E-mail/senha → Ativar → Salvar.
+   - Aba "Usuários" → Adicionar usuário → seu e-mail e uma senha.
+     (Use exatamente o mesmo e-mail do firebase-config.js.)
+
+4) CRIAR O BANCO DE DADOS
+   - Menu Criação (Build) → Firestore Database → Criar banco de dados.
+   - Local: southamerica-east1 (São Paulo).
+   - Escolha "modo de produção".
+
+5) COLOCAR SEU E-MAIL NAS REGRAS DE SEGURANÇA
+   - Abra o arquivo firestore.rules desta pasta.
+   - Troque 'seu-email@exemplo.com' pelo seu e-mail (mantenha as aspas simples).
+   - São essas regras que impedem qualquer outra pessoa de alterar ou apagar.
+
+6) PUBLICAR (no computador, dentro desta pasta)
+   firebase login
+   firebase use --add          (escolha o projeto emi-coral; apelido: default)
+   firebase deploy
+
+   No fim aparece o endereço, algo como: https://emi-coral.web.app
+
+7) USAR
+   - Abra o endereço no Safari do iPhone → Compartilhar → "Adicionar à Tela de Início".
+   - Toque no cadeado (canto superior direito) e entre com seu e-mail e senha.
+   - Pronto: aparecem os botões de editar, gravar e o menu Backup.
+   - Para mandar ao coral: menu Backup (ícone da caixa) → "Copiar link".
+     Quem abrir o link fica no "modo ouvinte": ouve, lê letras, usa velocidade
+     e repetição de trecho, mas não consegue alterar nada.
+
+8) ÁUDIOS QUE VOCÊ JÁ TINHA
+   - Se você usou a versão anterior no mesmo endereço, o menu Backup mostra
+     "Enviar para a nuvem" — um toque e tudo sobe.
+   - Se usou em outro lugar: na versão antiga, faça "Salvar cópia de tudo";
+     na nova (conectada), use "Restaurar cópia".
+
+DICAS
+   - Limite de 25 MB por áudio. Gravações do Gravador do iPhone (.m4a) e do
+     WhatsApp são pequenas; evite arquivos .wav, que ficam enormes.
+   - A apiKey que aparece no firebase-config.js não é senha: ela é pública
+     em qualquer site com Firebase. Quem protege seus dados são as regras do passo 5.
+   - Quem tiver o link consegue ouvir. Compartilhe só com quem você quiser.
